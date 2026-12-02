@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-pub fn dusty_shed_part_one(input: String) -> i64 {
+pub fn dusty_shed_part_one(input: &str) -> i64 {
     let mut items = count_ids(input);
     items.sort_by(|a, b| b.1.cmp(&a.1));
     items
@@ -14,7 +14,7 @@ pub fn dusty_shed_part_one(input: String) -> i64 {
         .product()
 }
 
-pub fn dusty_shed_part_two(input: String) -> i64 {
+pub fn dusty_shed_part_two(input: &str) -> i64 {
     let mut items = count_ids(input);
     items.sort_by(|a, b| a.1.cmp(&b.1));
     items
@@ -24,7 +24,7 @@ pub fn dusty_shed_part_two(input: String) -> i64 {
         .product()
 }
 
-fn count_ids(input: String) -> Vec<(i32, i32)> {
+fn count_ids(input: &str) -> Vec<(i32, i32)> {
     let mut entries: BTreeMap<i32, i32> = BTreeMap::new();
 
     input.lines().for_each(|line| {
@@ -44,11 +44,11 @@ mod tests {
 
     #[test]
     fn sample_from_description_part_one() {
-        assert_eq!(dusty_shed_part_one(SAMPLE.to_string()), 186276);
+        assert_eq!(dusty_shed_part_one(SAMPLE), 186276);
     }
 
     #[test]
     fn sample_from_description_part_two() {
-        assert_eq!(dusty_shed_part_two(SAMPLE.to_string()), 193050);
+        assert_eq!(dusty_shed_part_two(SAMPLE), 193050);
     }
 }
