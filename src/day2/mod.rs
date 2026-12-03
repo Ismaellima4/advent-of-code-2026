@@ -62,10 +62,9 @@ mod test {
             ("vvvvvv", 35),
         ];
 
-        assert_eq!(inputs[0].1, fulminating_farmland_part_one(inputs[0].0));
-        assert_eq!(inputs[1].1, fulminating_farmland_part_one(inputs[1].0));
-        assert_eq!(inputs[2].1, fulminating_farmland_part_one(inputs[2].0));
-        assert_eq!(inputs[3].1, fulminating_farmland_part_one(inputs[3].0));
+        for (input, expected) in inputs {
+            assert_eq!(expected, fulminating_farmland_part_one(input));
+        }
     }
 
     #[test]
@@ -76,8 +75,8 @@ mod test {
             ("roygbvroygbvroygbv", 103),
         ];
 
-        assert_eq!(inputs[0].1, fulminating_farmland_part_two(inputs[0].0));
-        assert_eq!(inputs[1].1, fulminating_farmland_part_two(inputs[1].0));
-        assert_eq!(inputs[2].1, fulminating_farmland_part_two(inputs[2].0));
+        for (input, expected) in inputs {
+            assert_eq!(expected, fulminating_farmland_part_two(input));
+        }
     }
 }
