@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 pub fn dusty_shed_part_one(input: &str) -> i64 {
     let mut items = count_ids(input);
-    items.sort_by(|a, b| b.1.cmp(&a.1));
+    items.sort_by_key(|a| std::cmp::Reverse(a.1));
     items
         .into_iter()
         .take(3)
@@ -16,7 +16,7 @@ pub fn dusty_shed_part_one(input: &str) -> i64 {
 
 pub fn dusty_shed_part_two(input: &str) -> i64 {
     let mut items = count_ids(input);
-    items.sort_by(|a, b| a.1.cmp(&b.1));
+    items.sort_by_key(|a| a.1);
     items
         .into_iter()
         .take(3)

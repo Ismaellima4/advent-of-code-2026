@@ -1,5 +1,6 @@
 mod day1;
 mod day2;
+mod day3;
 
 fn main() -> std::io::Result<()> {
     // day 1
@@ -16,6 +17,14 @@ fn main() -> std::io::Result<()> {
         "day 2 =>  part 1: {}, part 2: {}",
         day2::fulminating_farmland_part_one(&input),
         day2::fulminating_farmland_part_two(&input)
+    );
+
+    //day 3
+    let input = read_input("src/day3/input.txt")?;
+    println!(
+        "day 3 =>  part 1: {}, part 2: {}",
+        day3::foggy_forest_part_one(&input),
+        day3::foggy_forest_part_two(&input)
     );
 
     Ok(())
